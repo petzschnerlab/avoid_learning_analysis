@@ -1058,7 +1058,7 @@ class ReportFunctions:
                                                savename=f"AL/modelling/model_behaviours_{self.split_by_group_id}_stats_learning_data_trials.csv",
                                                family='binomial')
         
-        comparisons = [['chronic pain', 'no pain'], ['chronic pain', 'acute pain']]
+        comparisons = [['no pain', 'chronic pain'], ['no pain', 'acute pain']]
         data = processing.average_byfactor(self.model_accuracy, 'accuracy', self.group_code)
         self.model_learning_accuracy_planned_group = statistics.planned_ttests('accuracy', self.group_code, comparisons, data)
 
@@ -1085,7 +1085,7 @@ class ReportFunctions:
                                         family='gaussian')
         
         data = self.average_byfactor(self.model_choice_rate, 'choice_rate', self.group_code)
-        comparisons = [['chronic pain', 'no pain'], ['chronic pain', 'acute pain']]
+        comparisons = [['no pain', 'chronic pain'], ['no pain', 'acute pain']]
         self.model_transfer_choice_rate_planned_group = self.planned_ttests('choice_rate', self.group_code, comparisons, data)
         
         comparisons = [['High Reward', 'Low Punish'], ['Low Reward', 'Low Punish']]
